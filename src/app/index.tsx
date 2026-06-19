@@ -1,4 +1,3 @@
-import React from "react";
 
 import { Text, View } from "@/tw";
 
@@ -10,7 +9,7 @@ export default function Page() {
           <View className="flex flex-col items-center gap-4 text-center">
             <Text
               role="heading"
-              className="text-3xl text-center native:text-5xl font-bold sm:text-4xl md:text-5xl lg:text-6xl font-rounded"
+              className="text-3xl text-center native:text-5xl font-bold sm:text-4xl md:text-5xl lg:text-6xl font-rounded text-red-500"
             >
               Welcome to Project ACME
             </Text>

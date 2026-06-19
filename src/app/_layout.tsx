@@ -1,9 +1,9 @@
-import "../global.css";
 import { Slot } from "expo-router";
+import "../global.css";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Text, View, Image, Link } from "@/tw";
+import { Image, Link, Text, View } from "@/tw";
 
 export default function Layout() {
   return (
@@ -29,7 +29,7 @@ function Header() {
         </Link>
         <View className="flex flex-row gap-4 sm:gap-6">
           <Link
-            className="text-md font-medium hover:underline web:underline-offset-4"
+            className="text-md font-medium hover:underline web:underline-offset-4 text-red-500"
             href="/"
           >
             About

@@ -4,35 +4,37 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
-    "deploy": "npx expo export -p web && npx eas-cli@latest deploy"
+    "deploy": "npx expo export -p web && npx eas-cli@latest deploy",
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "expo": "^56.0.4",
-    "expo-constants": "~56.0.15",
-    "expo-image": "~56.0.9",
-    "expo-linking": "~56.0.11",
-    "expo-router": "~56.2.6",
-    "expo-splash-screen": "~56.0.10",
-    "expo-status-bar": "~56.0.4",
-    "nativewind": "5.0.0-preview.2",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.85.3",
-    "react-native-css": "0.0.0-nightly.5ce6396",
-    "react-native-reanimated": "4.3.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "4.25.2",
-    "react-native-web": "^0.21.0",
-    "react-native-worklets": "0.8.3",
-    "tailwindcss": "^4.1.18"
+    "expo": "^55.0.26",
+    "expo-constants": "~55.0.16",
+    "expo-image": "~55.0.11",
+    "expo-linking": "~55.0.15",
+    "expo-router": "~55.0.16",
+    "expo-splash-screen": "~55.0.21",
+    "expo-status-bar": "~55.0.6",
+    "nativewind": "4.2.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.6",
+    "react-native-reanimated": "4.2.1",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "~4.23.0",
+    "react-native-web": "^0.21.2",
+    "react-native-worklets": "0.7.4",
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@types/react": "~19.2.14",
-    "typescript": "~6.0.3"
+    "babel-preset-expo": "^55.0.22",
+    "patch-package": "^8.0.0",
+    "prettier-plugin-tailwindcss": "^0.5.11",
+    "typescript": "~5.9.2"
   },
   "private": true
 }

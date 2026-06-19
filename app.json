@@ -9,10 +9,12 @@
     "plugins": [
       "expo-router",
       "expo-image",
-      "expo-splash-screen",
-      "expo-status-bar"
+      "expo-splash-screen"
     ],
     "name": "my-app",
-    "slug": "my-app"
+    "slug": "my-app",
+    "ios": {
+      "bundleIdentifier": "com.martin.fifteen.my-app"
+    }
   }
 }

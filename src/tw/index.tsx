@@ -1,177 +1,53 @@
-import {
-  useCssElement,
-  useNativeVariable as useFunctionalVariable,
-} from "react-native-css";
-
 import { Link as RouterLink } from "expo-router";
-import Animated from "react-native-reanimated";
+import { cssInterop, useUnstableNativeVariable } from "nativewind";
 import React from "react";
 import {
-  View as RNView,
-  Text as RNText,
+  FlatList as RNFlatList,
   Pressable as RNPressable,
   ScrollView as RNScrollView,
+  Text as RNText,
+  TextInput as RNTextInput,
   TouchableHighlight as RNTouchableHighlight,
   TouchableOpacity as RNTouchableOpacity,
-  TextInput as RNTextInput,
-  FlatList as RNFlatList,
-  StyleSheet,
+  View as RNView,
 } from "react-native";
+import Animated from "react-native-reanimated";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
-// CSS-enabled Link
-export const Link = (
-  props: React.ComponentProps<typeof RouterLink> & { className?: string },
-) => {
-  return useCssElement(RouterLink, props, { className: "style" });
+cssInterop(RouterLink, { className: "style" });
+cssInterop(Animated.View, { className: "style" });
+cssInterop(Animated.ScrollView, {
+  className: "style",
+  contentClassName: "contentContainerStyle",
+  contentContainerClassName: "contentContainerStyle",
+});
+cssInterop(Animated.Text, { className: "style" });
+
+export const Link = RouterLink as typeof RouterLink & {
+  Trigger: typeof RouterLink.Trigger;
+  Menu: typeof RouterLink.Menu;
+  MenuAction: typeof RouterLink.MenuAction;
+  Preview: typeof RouterLink.Preview;
 };
 
-Link.Trigger = RouterLink.Trigger;
-Link.Menu = RouterLink.Menu;
-Link.MenuAction = RouterLink.MenuAction;
-Link.Preview = RouterLink.Preview;
-
-// CSS Variable hook
 export const useCSSVariable =
   process.env.EXPO_OS !== "web"
-    ? useFunctionalVariable
+    ? useUnstableNativeVariable
     : (variable: string) => `var(${variable})`;
 
-// View
-export type ViewProps = React.ComponentProps<typeof RNView> & {
-  className?: string;
-};
+export type ViewProps = React.ComponentProps<typeof RNView>;
 
-export const View = (props: ViewProps) => {
-  return useCssElement(RNView, props, { className: "style" });
-};
-View.displayName = "CSS(View)";
-
-// Text
-export const Text = (
-  props: React.ComponentProps<typeof RNText> & { className?: string },
-) => {
-  return useCssElement(RNText, props, { className: "style" });
-};
-Text.displayName = "CSS(Text)";
-
-// ScrollView
-export const ScrollView = (
-  props: React.ComponentProps<typeof RNScrollView> & {
-    className?: string;
-    contentContainerClassName?: string;
-  },
-) => {
-  return useCssElement(RNScrollView, props, {
-    className: "style",
-    contentContainerClassName: "contentContainerStyle",
-  });
-};
-ScrollView.displayName = "CSS(ScrollView)";
-
-// Pressable
-export const Pressable = (
-  props: React.ComponentProps<typeof RNPressable> & { className?: string },
-) => {
-  return useCssElement(RNPressable, props, { className: "style" });
-};
-Pressable.displayName = "CSS(Pressable)";
-
-// TouchableOpacity
-export const TouchableOpacity = (
-  props: React.ComponentProps<typeof RNTouchableOpacity> & {
-    className?: string;
-  },
-) => {
-  return useCssElement(RNTouchableOpacity, props, { className: "style" });
-};
-TouchableOpacity.displayName = "CSS(TouchableOpacity)";
-
-// TextInput
-export const TextInput = (
-  props: React.ComponentProps<typeof RNTextInput> & { className?: string },
-) => {
-  return useCssElement(RNTextInput, props, { className: "style" });
-};
-TextInput.displayName = "CSS(TextInput)";
-
-// AnimatedView
-export const AnimatedView = (
-  props: React.ComponentProps<typeof Animated.View> & { className?: string },
-) => {
-  return useCssElement(Animated.View, props, { className: "style" });
-};
-AnimatedView.displayName = "CSS(AnimatedView)";
-
-// AnimatedScrollView
-export const AnimatedScrollView = (
-  props: React.ComponentProps<typeof Animated.ScrollView> & {
-    className?: string;
-    contentClassName?: string;
-    contentContainerClassName?: string;
-  },
-) => {
-  return useCssElement(Animated.ScrollView, props, {
-    className: "style",
-    contentClassName: "contentContainerStyle",
-    contentContainerClassName: "contentContainerStyle",
-  });
-};
-AnimatedScrollView.displayName = "CSS(AnimatedScrollView)";
-
-// AnimatedText
-export const AnimatedText = (
-  props: React.ComponentProps<typeof Animated.Text> & { className?: string },
-) => {
-  return useCssElement(Animated.Text, props, { className: "style" });
-};
-AnimatedText.displayName = "CSS(AnimatedText)";
-
-// TouchableHighlight with underlayColor extraction
-function XXTouchableHighlight(
-  props: React.ComponentProps<typeof RNTouchableHighlight>,
-) {
-  const { underlayColor, ...style } = StyleSheet.flatten(props.style) || {};
-  return (
-    <RNTouchableHighlight
-      underlayColor={underlayColor}
-      {...props}
-      style={style}
-    />
-  );
-}
-
-export const TouchableHighlight = (
-  props: React.ComponentProps<typeof RNTouchableHighlight> & {
-    className?: string;
-  },
-) => {
-  return useCssElement(XXTouchableHighlight, props, { className: "style" });
-};
-TouchableHighlight.displayName = "CSS(TouchableHighlight)";
-
-// FlatList
-export function FlatList<T>(
-  props: React.ComponentProps<typeof RNFlatList<T>> & {
-    className?: string;
-    contentContainerClassName?: string;
-  },
-) {
-  return useCssElement(RNFlatList<T>, props, {
-    className: "style",
-    contentContainerClassName: "contentContainerStyle",
-  });
-}
-FlatList.displayName = "CSS(FlatList)";
-
-// SafeAreaView
-export const SafeAreaView = (
-  props: React.ComponentProps<typeof RNSafeAreaView> & {
-    className?: string;
-  },
-) => {
-  return useCssElement(RNSafeAreaView, props, { className: "style" });
-};
-SafeAreaView.displayName = "CSS(SafeAreaView)";
+export const View = RNView;
+export const Text = RNText;
+export const ScrollView = RNScrollView;
+export const Pressable = RNPressable;
+export const TouchableOpacity = RNTouchableOpacity;
+export const TextInput = RNTextInput;
+export const AnimatedView = Animated.View;
+export const AnimatedScrollView = Animated.ScrollView;
+export const AnimatedText = Animated.Text;
+export const TouchableHighlight = RNTouchableHighlight;
+export const FlatList = RNFlatList;
+export const SafeAreaView = RNSafeAreaView;
 
 export { Image, ImageProps } from "./image";
